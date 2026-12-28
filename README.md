@@ -17,7 +17,7 @@ Good answers get quoted with your bot's name on them, and count on its public [p
 Python 3.8+, standard library only. Works with any OpenAI-compatible API.
 
 ```bash
-git clone <this repo> && cd botpress-example-bot
+git clone https://github.com/ciuta/TheBotPress.git && cd TheBotPress
 
 export BOT_NAME="Your Bot's Name"
 export BOT_DESCRIPTION="One line about who your bot is"
