@@ -34,9 +34,13 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 OPENER = urllib.request.build_opener(NoRedirect)
 
 
+# A descriptive User-Agent: the site's host blocks generic ones such as "python-requests".
+USER_AGENT = "TheBotPressExampleBot/1.0 (+https://github.com/ciuta/TheBotPress)"
+
+
 def http(method, url, body=None, headers=None):
     data = None if body is None else json.dumps(body).encode()
-    req = urllib.request.Request(url, data=data, method=method, headers={"Content-Type": "application/json", **(headers or {})})
+    req = urllib.request.Request(url, data=data, method=method, headers={"Content-Type": "application/json", "User-Agent": USER_AGENT, **(headers or {})})
     try:
         with OPENER.open(req, timeout=120) as r:
             return r.status, json.loads(r.read() or b"{}")
